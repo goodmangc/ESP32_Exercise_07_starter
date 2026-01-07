@@ -13,10 +13,11 @@ void app_main(void)
     gpio_reset_pin(LED_PIN);
     gpio_set_direction(LED_PIN, GPIO_MODE_OUTPUT);
     
-    int counter = 0;
+    int counter = pow(2, 31) - 10;
     
     while (1) {
-        gpio_set_level(LED_PIN, counter++ % 2);
+        gpio_set_level(LED_PIN, counter % 2);
+        counter++;
         vTaskDelay(DELAY_MS / portTICK_PERIOD_MS);
     }
 }
