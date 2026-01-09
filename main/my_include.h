@@ -1,2 +1,1 @@
-#define TWO 2
-#define ZERO 9
+#define LED_PIN  10

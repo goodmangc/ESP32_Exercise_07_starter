@@ -1,31 +1,31 @@
 #include <stdio.h>
-#include "my_include.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "driver/gpio.h"
 
-#define LED_PIN  10 
 #define DELAY_MS 500
 
 void app_main(void)
 {
-    gpio_reset_pin(LED_PIN);
-    gpio_set_direction(LED_PIN, GPIO_MODE_OUTPUT);
+    int x[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     
-    int counter = 0;
+    int n_evens = 0;        // Number of evens
+    int n_odds = 0;         // Number of odds
+    int i;                  // Loop index
     
-    while (1) {
-
-        // printf("counter = %d, TWO = %d, ZERO = %d\n", counter, TWO, ZERO);
+    for (
+        i = 1; 
+        i <= 10; 
+        i++
+    ) {
         
-        if (counter % TWO == ZERO){
-            gpio_set_level(LED_PIN, 1);     // counter is even
+        if (x[i] % 2 == 0){
+            n_evens++;
         } else {
-            gpio_set_level(LED_PIN, 0);     // counter is odd
+            n_odds++;
         }
         
-        counter++;
-        
-        vTaskDelay(DELAY_MS / portTICK_PERIOD_MS);
     }
+    
+    printf("Number of evens = %d\nNumber of odds = %d\n", n_evens, n_odds);
 }
